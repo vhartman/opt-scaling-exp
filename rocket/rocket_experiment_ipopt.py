@@ -13,11 +13,13 @@ Four experiments are run:
   * goal-position sweep:   vary yT across the feasible range to check
                            that the speed-up isn't specific to yT=1e5
 
-Run with `--save` to dump the blog figures to `assets/opt-scaling/` in
-the blog repo; `--no-ablations` to skip the two ablation experiments.
+Run with `--save` to dump the blog figures as PNGs (default: next to this
+script; set ASSETS_DIR=<dir> to redirect); `--no-ablations` to skip the two
+ablation experiments.
 """
 
 import argparse
+import os
 from pathlib import Path
 
 import numpy as np
@@ -34,7 +36,8 @@ from rocket_problem import (
 EPS, MAX_ITER = 1e-6, 3000
 M_INIT_GUESS = 1.0e5     # main.py's deliberately-wrong mass guess
 
-DEFAULT_SAVE_DIR = Path.home() / "git" / "vhartman.github.io" / "assets" / "opt-scaling"
+# default: save next to this script (in-place); override with ASSETS_DIR
+DEFAULT_SAVE_DIR = Path(os.environ.get("ASSETS_DIR", Path(__file__).resolve().parent))
 
 ALL_VARS = ("y", "v", "m", "u")
 NOM_VALUES = dict(y=1.0e5, v=2.0e3, m=3.0e5, u=1.0e8)

@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt                          # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.expanduser("~/git/vhartman.github.io/assets/opt-scaling")
+ASSETS = os.environ.get("ASSETS_DIR", os.path.dirname(os.path.abspath(__file__)))  # default: in-place
 IPO = ({"print_time": False}, {"nlp_scaling_method": "none", "print_level": 0, "sb": "yes", "tol": 1e-6})
 
 

@@ -17,7 +17,8 @@ from mpl_toolkits.mplot3d.art3d import Poly3DCollection  # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.expanduser("~/git/vhartman.github.io/assets/opt-scaling")
+ASSETS = os.environ.get("ASSETS_DIR", os.path.dirname(os.path.abspath(__file__)))  # default: in-place
+os.makedirs(ASSETS, exist_ok=True)
 sys.path.insert(0, os.path.join(ROOT, "manipulator"))
 import manipulator_energy_problem as M                   # noqa: E402
 from manipulator_problem import L_upper, L_lower          # noqa: E402

@@ -15,7 +15,8 @@ from matplotlib.patches import Polygon                   # noqa: E402
 from matplotlib.animation import FuncAnimation, PillowWriter  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.expanduser("~/git/vhartman.github.io/assets/opt-scaling")
+ASSETS = os.environ.get("ASSETS_DIR", os.path.dirname(os.path.abspath(__file__)))  # default: in-place
+os.makedirs(ASSETS, exist_ok=True)
 SCRIPT = os.path.join(ROOT, "general_problems", "mpc_loop_masspoint_racetrack.py")
 
 os.environ["MPC_SYSTEM"] = "racecar"

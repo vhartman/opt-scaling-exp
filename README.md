@@ -66,8 +66,13 @@ maintained. `main.py` is the original standalone rocket prototype.
 
 ## Reproducing the blog artifacts
 
-All commands assume the repo root and the thread cap above. PNGs/GIFs are written
-to `~/git/vhartman.github.io/assets/opt-scaling/`.
+All commands assume the repo root and the thread cap above. By default each
+script writes its PNGs/GIFs **next to itself** (in `general_problems/`, etc.). To
+collect them somewhere else (e.g. a blog assets folder), set `ASSETS_DIR`:
+
+```bash
+ASSETS_DIR=~/some/assets/dir python general_problems/make_rocket_lander_anims.py
+```
 
 ### Speedup heatmap + the detailed tables
 
@@ -92,7 +97,7 @@ python general_problems/make_blog_heatmap.py   # -> scaling_heatmap.png, scaling
 python general_problems/scaling_2d_illustration.py        # -> scaling_2d_illustration*.png
 python general_problems/scaling_decoupled_vs_coupled_oc.py # -> scaling_decoupled_vs_coupled_oc*.png
 python general_problems/size_speedup.py                   # -> size_speedup*.png
-python rocket/rocket_experiment_ipopt.py                  # -> rocket_ipopt_{states,convergence,mass_sweep}.png
+python rocket/rocket_experiment_ipopt.py --save          # -> rocket_ipopt_{states,convergence,mass_sweep}.png
 python manipulator/scaling_ipopt_globalization.py         # IPOPT globalization ops/lever tables
 ```
 
